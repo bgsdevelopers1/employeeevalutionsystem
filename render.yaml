@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: epes-employee-evaluation
+    runtime: docker
+    plan: free
+    envVars:
+      - key: CF_ACCOUNT_ID
+        value: 87a5e5b3e1dc0447e941d4a538572219
+      - key: CF_D1_DATABASE_ID
+        value: 0d40cf76-692f-45f9-91a5-d04ff5c734ba
+      - key: CF_API_TOKEN
+        sync: false
