@@ -1,23 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
 <?php 
 session_start();
+if(isset($_SESSION['login_id'])){
+  header("location:index.php?page=home");
+  exit;
+}
 include('./db_connect.php');
-  ob_start();
-  // if(!isset($_SESSION['system'])){
-
-    $system = $conn->query("SELECT * FROM system_settings")->fetch_array();
-    foreach($system as $k => $v){
-      $_SESSION['system'][$k] = $v;
-    }
-  // }
-  ob_end_flush();
+ob_start();
+$system = $conn->query("SELECT * FROM system_settings")->fetch_array();
+if($system){
+  foreach($system as $k => $v){
+    $_SESSION['system'][$k] = $v;
+  }
+}
+ob_end_flush();
 ?>
-<?php 
-if(isset($_SESSION['login_id']))
-header("location:index.php?page=home");
-
-?>
+<!DOCTYPE html>
+<html lang="en">
 <?php include 'header.php' ?>
 <body class="hold-transition login-page bg-black">
   <h2><b><?php echo $_SESSION['system']['name'] ?> - Admin</b></h2>
